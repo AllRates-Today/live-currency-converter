@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Currency & Exchange Rate API FAQ — 20 Questions Answered (2026)</title>
-<meta name="description" content="Straight answers to the 20 most common questions about currency APIs, exchange rate APIs, forex APIs, free vs paid providers, Xe, Frankfurter, ExchangeRate-API, Fixer and more." />
+<title>Currency & Exchange Rate API FAQ: 40 Questions Answered</title>
+<meta name="description" content="Answers to 40 common questions about currency and exchange rate APIs: free and paid providers, historical rates, caching, rounding, tax rates and code examples." />
 <meta name="keywords" content="currency api, exchange rate api, forex api, fx api, free currency api, xe api, frankfurter api, exchangerate-api, fixer.io, currency converter api, open exchange rates" />
 <meta name="author" content="AllRatesToday" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://allrates-today.github.io/live-currency-converter/faq.html" />
 
 <meta property="og:type" content="article" />
-<meta property="og:title" content="Currency & Exchange Rate API FAQ — 20 Questions Answered" />
-<meta property="og:description" content="Straight answers to the 20 most common questions about currency and exchange rate APIs." />
+<meta property="og:title" content="Currency & Exchange Rate API FAQ: 40 Questions Answered" />
+<meta property="og:description" content="Straight answers to 40 common questions about currency and exchange rate APIs." />
 <meta property="og:url" content="https://allrates-today.github.io/live-currency-converter/faq.html" />
 
 <script type="application/ld+json">
@@ -39,7 +39,27 @@
     {"@type":"Question","name":"What is the GOOGLEFINANCE function for exchange rates?","acceptedAnswer":{"@type":"Answer","text":"In Google Sheets, use =GOOGLEFINANCE(\"CURRENCY:USDEUR\") to get the live USD→EUR exchange rate. Replace USDEUR with any ISO 4217 pair. For historical rates, add a date: =GOOGLEFINANCE(\"CURRENCY:USDEUR\", \"price\", DATE(2024,1,1)). Rates are delayed ~20 minutes."}},
     {"@type":"Question","name":"Which is the best currency converter?","acceptedAnswer":{"@type":"Answer","text":"For consumers sending money: Wise (TransferWise) uses the real mid-market rate with transparent fees. For developers embedding conversion in software: Frankfurter (free), AllRatesToday (free plan, 160+ currencies), or ExchangeRate-API (free tier) are the easiest; the live-currency-rates npm package wraps them under one API. For enterprise trading: Xe, OANDA, or Bloomberg."}},
     {"@type":"Question","name":"What is the best currency converter app to use?","acceptedAnswer":{"@type":"Answer","text":"Most-used consumer apps in 2026: Wise (best rates, real transfers), XE Currency (offline mode, clean UI), Revolut (multi-currency account), and Currency Converter Plus. For travelers, Wise and XE are the most-recommended because they surface the mid-market rate rather than a marked-up one."}},
-    {"@type":"Question","name":"Where should you convert currency for the best exchange rate?","acceptedAnswer":{"@type":"Answer","text":"You get closest to the mid-market rate with online-first providers: Wise, Revolut, Currencies Direct, or OFX. Traditional banks and airport kiosks mark up the rate by 2–5%+. Credit cards that refund foreign transaction fees (e.g., travel cards) are good for purchases abroad. Always compare the rate you're offered against the mid-market rate — any gap is the provider's margin."}}
+    {"@type":"Question","name":"Where should you convert currency for the best exchange rate?","acceptedAnswer":{"@type":"Answer","text":"You get closest to the mid-market rate with online-first providers: Wise, Revolut, Currencies Direct, or OFX. Traditional banks and airport kiosks mark up the rate by 2–5%+. Credit cards that refund foreign transaction fees (e.g., travel cards) are good for purchases abroad. Always compare the rate you're offered against the mid-market rate — any gap is the provider's margin."}},
+    {"@type": "Question", "name": "How do you convert currency in JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "Install the live-currency-rates package with npm install live-currency-rates, then: import { Convert } from 'live-currency-rates'; const result = await Convert(100).from('USD').to('EUR'); console.log(result.amount, result.rate); It works in Node 18 or later and in modern browsers."}},
+    {"@type": "Question", "name": "How do you get an exchange rate in PHP?", "acceptedAnswer": {"@type": "Answer", "text": "Request the rate as JSON and decode it: $url = 'https://api.frankfurter.dev/v1/latest?from=USD&to=EUR'; $data = json_decode(file_get_contents($url), true); $rate = $data['rates']['EUR']; echo round(100 * $rate, 2); In production, use cURL with a timeout and save the result, so a slow reply does not hold up your page."}},
+    {"@type": "Question", "name": "How do you convert currency in Excel?", "acceptedAnswer": {"@type": "Answer", "text": "In Microsoft 365, type a pair such as USD/EUR in a cell, select it, and choose Data → Currencies. Then read the rate with =A1.Price and multiply your amount by it. In other versions, load rates from a web source with Data → Get Data."}},
+    {"@type": "Question", "name": "What is the mid-market exchange rate?", "acceptedAnswer": {"@type": "Answer", "text": "It is the midpoint between the price buyers offer and the price sellers ask for a currency. If the buy price is 1.0998 and the sell price is 1.1002, the mid-market rate is 1.1000. Most currency APIs return this rate. Banks and money changers usually add a margin to it."}},
+    {"@type": "Question", "name": "What is the difference between a mid-market rate and a central bank rate?", "acceptedAnswer": {"@type": "Answer", "text": "A mid-market rate moves all day with the currency market. A central bank rate is an official figure, usually set once per working day. Use mid-market rates to show current prices. Use an official rate when a tax office, contract or auditor asks for one."}},
+    {"@type": "Question", "name": "Which exchange rate should you use for invoices and tax?", "acceptedAnswer": {"@type": "Answer", "text": "Use the rate your tax authority accepts. Many accept the central bank rate for the invoice date, and some, such as HMRC in the UK, also set their own monthly rates. Save the rate, its date and its source with each invoice. Rules differ by country, so check with your tax authority or accountant. AllRatesToday has official rates from central banks and tax and customs authorities."}},
+    {"@type": "Question", "name": "What are buy and sell rates?", "acceptedAnswer": {"@type": "Answer", "text": "The buy rate is what a bank pays you for a foreign currency. The sell rate is what it charges you for that currency. The sell rate is higher, and the gap between them is called the spread. The names are from the bank's side, not yours."}},
+    {"@type": "Question", "name": "Can you get a commercial bank's exchange rates through an API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Some banks have their own API, but many only show their rates on a web page. The Bank Exchange Rate API from AllRatesToday gives the buy and sell rates of more than 1,200 commercial banks in one format."}},
+    {"@type": "Question", "name": "How often do exchange rates update?", "acceptedAnswer": {"@type": "Answer", "text": "Market rates change every few seconds on working days. API updates depend on the provider and plan, from seconds to once a day. European Central Bank reference rates are set once per working day, at around 16:00 Central European Time."}},
+    {"@type": "Question", "name": "Do exchange rates change on weekends?", "acceptedAnswer": {"@type": "Answer", "text": "Very little. The main currency market closes on Friday evening and opens again on Sunday evening, New York time. Central banks do not normally set rates on weekends, so an API usually returns the last working day's rate. Check the date in the response."}},
+    {"@type": "Question", "name": "How do you get historical exchange rates?", "acceptedAnswer": {"@type": "Answer", "text": "Ask for a date instead of the latest rate. With Frankfurter: # One day GET https://api.frankfurter.dev/v1/2026-12-24?from=USD&to=EUR # A range of days GET https://api.frankfurter.dev/v1/2026-12-21..2026-12-24?from=USD&to=EUR If you ask for a weekend or holiday, it returns the last working day before it. AllRatesToday includes historical rates in its Medium plan and higher."}},
+    {"@type": "Question", "name": "How long should you cache exchange rates?", "acceptedAnswer": {"@type": "Answer", "text": "Match the cache to how often the source changes. For daily central bank rates, a few hours is fine. For hourly rates, use up to an hour. For a checkout, keep it to a few minutes. Save the rate's own date with it, so you can tell how old it is."}},
+    {"@type": "Question", "name": "What should your app do when an exchange rate API is down?", "acceptedAnswer": {"@type": "Answer", "text": "Set a timeout, try again once or twice, then use the last rate you saved and show its date. You can also add a second provider as a backup. Never use 1 or 0 as a default rate, because it gives a wrong price without any warning."}},
+    {"@type": "Question", "name": "Should you call a currency API from the browser or from a server?", "acceptedAnswer": {"@type": "Answer", "text": "If the API needs a key, call it from your server. Anyone can read a key placed in browser code. Your server can also cache the rate for all visitors. Some APIs, including the AllRatesToday keyed API, do not accept calls straight from a web page for this reason."}},
+    {"@type": "Question", "name": "How do you round converted amounts?", "acceptedAnswer": {"@type": "Answer", "text": "Convert with the full rate first, then round once at the end. Most currencies use 2 decimals, but the Japanese yen uses 0 and the Kuwaiti dinar uses 3. In JavaScript, Intl.NumberFormat picks the right number: new Intl.NumberFormat('en', { style: 'currency', currency: 'JPY' }).format(15689.4); // ¥15,689"}},
+    {"@type": "Question", "name": "How should you store money and exchange rates in a database?", "acceptedAnswer": {"@type": "Answer", "text": "Use a decimal type, or whole numbers in the smallest unit such as cents. Avoid floating-point types, which cause small errors. Save the original amount, its currency, the rate, the rate date and the converted amount, so an old order never changes when rates move."}},
+    {"@type": "Question", "name": "What is a cross rate?", "acceptedAnswer": {"@type": "Answer", "text": "A cross rate is the rate between two currencies worked out through a third one. If 1 EUR is 1.10 USD and 1 EUR is 0.88 GBP, then 1 USD is 0.88 ÷ 1.10 = 0.80 GBP. It is useful when a source lists every rate against one currency."}},
+    {"@type": "Question", "name": "What are ISO 4217 currency codes?", "acceptedAnswer": {"@type": "Answer", "text": "They are the standard three-letter codes for currencies, such as USD for the US dollar, EUR for the euro and JPY for the Japanese yen. Currency APIs use them because symbols are not unique: the $ sign is used for US, Canadian, Australian and other dollars."}},
+    {"@type": "Question", "name": "Why do two exchange rate sites show different rates?", "acceptedAnswer": {"@type": "Answer", "text": "They may use different sources, update at different times, or show different kinds of rate. One may show the mid-market rate while another shows a bank's sell rate with its margin. To compare them fairly, check that the source, the time and the type of rate are the same."}},
+    {"@type": "Question", "name": "How do you choose a currency API?", "acceptedAnswer": {"@type": "Answer", "text": "Check these points before you start: Currencies: does it cover every one you need? Type of rate: mid-market, central bank, or bank buy and sell? Updates: daily, hourly or faster? History: how far back does it go, and on which plan? Limits and terms: how many requests, and is commercial use allowed? Date and source: does each rate say when it was set and where it came from?"}}
   ]
 }
 </script>
@@ -120,7 +140,7 @@
 
   <header>
     <h1>Currency &amp; Exchange Rate API FAQ</h1>
-    <p class="tagline">Straight answers to 20 of the most-asked questions about currency APIs, exchange rate APIs, forex APIs, and the best providers in 2026.</p>
+    <p class="tagline">Straight answers to 40 common questions about currency APIs, exchange rates, providers and code.</p>
   </header>
 
   <div class="toc">
@@ -146,6 +166,26 @@
       <li><a href="#q18">Which is the best currency converter?</a></li>
       <li><a href="#q19">What is the best currency converter app to use?</a></li>
       <li><a href="#q20">Where should you convert currency for the best exchange rate?</a></li>
+      <li><a href="#q21">How do you convert currency in JavaScript?</a></li>
+      <li><a href="#q22">How do you get an exchange rate in PHP?</a></li>
+      <li><a href="#q23">How do you convert currency in Excel?</a></li>
+      <li><a href="#q24">What is the mid-market exchange rate?</a></li>
+      <li><a href="#q25">What is the difference between a mid-market rate and a central bank rate?</a></li>
+      <li><a href="#q26">Which exchange rate should you use for invoices and tax?</a></li>
+      <li><a href="#q27">What are buy and sell rates?</a></li>
+      <li><a href="#q28">Can you get a commercial bank's exchange rates through an API?</a></li>
+      <li><a href="#q29">How often do exchange rates update?</a></li>
+      <li><a href="#q30">Do exchange rates change on weekends?</a></li>
+      <li><a href="#q31">How do you get historical exchange rates?</a></li>
+      <li><a href="#q32">How long should you cache exchange rates?</a></li>
+      <li><a href="#q33">What should your app do when an exchange rate API is down?</a></li>
+      <li><a href="#q34">Should you call a currency API from the browser or from a server?</a></li>
+      <li><a href="#q35">How do you round converted amounts?</a></li>
+      <li><a href="#q36">How should you store money and exchange rates in a database?</a></li>
+      <li><a href="#q37">What is a cross rate?</a></li>
+      <li><a href="#q38">What are ISO 4217 currency codes?</a></li>
+      <li><a href="#q39">Why do two exchange rate sites show different rates?</a></li>
+      <li><a href="#q40">How do you choose a currency API?</a></li>
     </ol>
   </div>
 
@@ -259,7 +299,7 @@ def convert(amount, src, dst):
 
 amount, rate = convert(100, "USD", "EUR")
 print(f"100 USD = {amount:.2f} EUR  (rate {rate})")</code></pre>
-<p>Add error handling for connection failures and unknown currency codes, cache results for 30–60 minutes to stay polite with the free API, and you're done. If you need higher-frequency updates, swap the URL to <code>https://allratestoday.com/api/v1/rates</code> with an <code>Authorization: Bearer</code> header — same shape, just returns rates faster.</p>
+<p>Add error handling for connection failures and unknown currency codes, cache results for 30–60 minutes to stay polite with the free API, and you're done. If you need higher-frequency updates, swap the URL to <code>https://allratestoday.com/api/v1/rates</code> with an <code>Authorization: Bearer</code> header. The parameters are <code>source</code> and <code>target</code>, and the reply is a list, so read the rate with <code>r.json()[0]["rate"]</code>.</p>
 
 <h2 id="q16">What is the formula to calculate an exchange rate?</h2>
 <p>The exchange rate is the ratio of two currency amounts:</p>
@@ -297,10 +337,98 @@ print(f"100 USD = {amount:.2f} EUR  (rate {rate})")</code></pre>
 <p>You get closest to the true mid-market rate with online-first providers: <strong>Wise</strong>, <strong>Revolut</strong>, <strong>Currencies Direct</strong>, or <strong>OFX</strong>. Traditional banks and airport kiosks typically mark up the rate by 2–5% on top of a fee. Travel-friendly credit cards (no foreign transaction fee) are good for purchases abroad; avoid "Dynamic Currency Conversion" at the point of sale — always pay in the local currency.</p>
 <p>Rule of thumb: check the mid-market rate on Google, <a href="./">this converter</a>, or <a href="https://allratestoday.com/">AllRatesToday</a>, then compare what you're offered. Any gap is the provider's margin.</p>
 
+<h2 id="q21">How do you convert currency in JavaScript?</h2>
+<p>Install the <a href="https://www.npmjs.com/package/live-currency-rates">live-currency-rates</a> package with <code>npm install live-currency-rates</code>, then:</p>
+<pre><code>import { Convert } from 'live-currency-rates';
+
+const result = await Convert(100).from('USD').to('EUR');
+console.log(result.amount, result.rate);</code></pre>
+<p>It works in Node 18 or later and in modern browsers.</p>
+
+<h2 id="q22">How do you get an exchange rate in PHP?</h2>
+<p>Request the rate as JSON and decode it:</p>
+<pre><code>$url  = 'https://api.frankfurter.dev/v1/latest?from=USD&amp;to=EUR';
+$data = json_decode(file_get_contents($url), true);
+$rate = $data['rates']['EUR'];
+
+echo round(100 * $rate, 2);</code></pre>
+<p>In production, use cURL with a timeout and save the result, so a slow reply does not hold up your page.</p>
+
+<h2 id="q23">How do you convert currency in Excel?</h2>
+<p>In Microsoft 365, type a pair such as <code>USD/EUR</code> in a cell, select it, and choose <strong>Data → Currencies</strong>. Then read the rate with <code>=A1.Price</code> and multiply your amount by it. In other versions, load rates from a web source with <strong>Data → Get Data</strong>.</p>
+
+<h2 id="q24">What is the mid-market exchange rate?</h2>
+<p>It is the midpoint between the price buyers offer and the price sellers ask for a currency. If the buy price is 1.0998 and the sell price is 1.1002, the mid-market rate is 1.1000. Most currency APIs return this rate. Banks and money changers usually add a margin to it.</p>
+
+<h2 id="q25">What is the difference between a mid-market rate and a central bank rate?</h2>
+<p>A mid-market rate moves all day with the currency market. A central bank rate is an official figure, usually set once per working day. Use mid-market rates to show current prices. Use an official rate when a tax office, contract or auditor asks for one.</p>
+
+<h2 id="q26">Which exchange rate should you use for invoices and tax?</h2>
+<p>Use the rate your tax authority accepts. Many accept the central bank rate for the invoice date, and some, such as HMRC in the UK, also set their own monthly rates. Save the rate, its date and its source with each invoice. Rules differ by country, so check with your tax authority or accountant.</p>
+<p>AllRatesToday has official rates from <a href="https://allratestoday.com/central-bank-rates-api/">central banks</a> and <a href="https://allratestoday.com/tax-authority-rates-api/">tax and customs authorities</a>.</p>
+
+<h2 id="q27">What are buy and sell rates?</h2>
+<p>The buy rate is what a bank pays you for a foreign currency. The sell rate is what it charges you for that currency. The sell rate is higher, and the gap between them is called the spread. The names are from the bank's side, not yours.</p>
+
+<h2 id="q28">Can you get a commercial bank's exchange rates through an API?</h2>
+<p>Yes. Some banks have their own API, but many only show their rates on a web page. The <a href="https://allratestoday.com/bank-exchange-rate-api/">Bank Exchange Rate API</a> from AllRatesToday gives the buy and sell rates of more than 1,200 commercial banks in one format.</p>
+
+<h2 id="q29">How often do exchange rates update?</h2>
+<p>Market rates change every few seconds on working days. API updates depend on the provider and plan, from seconds to once a day. European Central Bank reference rates are set once per working day, at around 16:00 Central European Time.</p>
+
+<h2 id="q30">Do exchange rates change on weekends?</h2>
+<p>Very little. The main currency market closes on Friday evening and opens again on Sunday evening, New York time. Central banks do not normally set rates on weekends, so an API usually returns the last working day's rate. Check the date in the response.</p>
+
+<h2 id="q31">How do you get historical exchange rates?</h2>
+<p>Ask for a date instead of the latest rate. With Frankfurter:</p>
+<pre><code># One day
+GET https://api.frankfurter.dev/v1/2026-12-24?from=USD&amp;to=EUR
+
+# A range of days
+GET https://api.frankfurter.dev/v1/2026-12-21..2026-12-24?from=USD&amp;to=EUR</code></pre>
+<p>If you ask for a weekend or holiday, it returns the last working day before it. AllRatesToday includes historical rates in its <a href="https://allratestoday.com/pricing/">Medium plan and higher</a>.</p>
+
+<h2 id="q32">How long should you cache exchange rates?</h2>
+<p>Match the cache to how often the source changes. For daily central bank rates, a few hours is fine. For hourly rates, use up to an hour. For a checkout, keep it to a few minutes. Save the rate's own date with it, so you can tell how old it is.</p>
+
+<h2 id="q33">What should your app do when an exchange rate API is down?</h2>
+<p>Set a timeout, try again once or twice, then use the last rate you saved and show its date. You can also add a second provider as a backup. Never use 1 or 0 as a default rate, because it gives a wrong price without any warning.</p>
+
+<h2 id="q34">Should you call a currency API from the browser or from a server?</h2>
+<p>If the API needs a key, call it from your server. Anyone can read a key placed in browser code. Your server can also cache the rate for all visitors. Some APIs, including the AllRatesToday keyed API, do not accept calls straight from a web page for this reason.</p>
+
+<h2 id="q35">How do you round converted amounts?</h2>
+<p>Convert with the full rate first, then round once at the end. Most currencies use 2 decimals, but the Japanese yen uses 0 and the Kuwaiti dinar uses 3. In JavaScript, <code>Intl.NumberFormat</code> picks the right number:</p>
+<pre><code>new Intl.NumberFormat('en', { style: 'currency', currency: 'JPY' }).format(15689.4);
+// ¥15,689</code></pre>
+
+<h2 id="q36">How should you store money and exchange rates in a database?</h2>
+<p>Use a decimal type, or whole numbers in the smallest unit such as cents. Avoid floating-point types, which cause small errors. Save the original amount, its currency, the rate, the rate date and the converted amount, so an old order never changes when rates move.</p>
+
+<h2 id="q37">What is a cross rate?</h2>
+<p>A cross rate is the rate between two currencies worked out through a third one. If 1 EUR is 1.10 USD and 1 EUR is 0.88 GBP, then 1 USD is 0.88 ÷ 1.10 = 0.80 GBP. It is useful when a source lists every rate against one currency.</p>
+
+<h2 id="q38">What are ISO 4217 currency codes?</h2>
+<p>They are the standard three-letter codes for currencies, such as USD for the US dollar, EUR for the euro and JPY for the Japanese yen. Currency APIs use them because symbols are not unique: the $ sign is used for US, Canadian, Australian and other dollars.</p>
+
+<h2 id="q39">Why do two exchange rate sites show different rates?</h2>
+<p>They may use different sources, update at different times, or show different kinds of rate. One may show the mid-market rate while another shows a bank's sell rate with its margin. To compare them fairly, check that the source, the time and the type of rate are the same.</p>
+
+<h2 id="q40">How do you choose a currency API?</h2>
+<p>Check these points before you start:</p>
+<ul>
+  <li><strong>Currencies:</strong> does it cover every one you need?</li>
+  <li><strong>Type of rate:</strong> mid-market, central bank, or bank buy and sell?</li>
+  <li><strong>Updates:</strong> daily, hourly or faster?</li>
+  <li><strong>History:</strong> how far back does it go, and on which plan?</li>
+  <li><strong>Limits and terms:</strong> how many requests, and is commercial use allowed?</li>
+  <li><strong>Date and source:</strong> does each rate say when it was set and where it came from?</li>
+</ul>
+
   </article>
 
   <footer>
-    <p>Published April 2026 · <a href="https://github.com/AllRates-Today/live-currency-converter">Source on GitHub</a> · MIT License</p>
+    <p>Published April 2026, updated January 2027 · <a href="https://github.com/AllRates-Today/live-currency-converter">Source on GitHub</a> · MIT License</p>
   </footer>
 </div>
 </body>
